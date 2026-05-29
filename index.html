@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Universe — Jerry Melvin J</title>
+  <style>
+    :root {
+      --bg: #fff7e8;
+      --ink: #1d1d1f;
+      --muted: #6b6258;
+      --card: #ffffff;
+      --yellow: #ffd166;
+      --pink: #ef476f;
+      --blue: #118ab2;
+      --green: #06d6a0;
+      --purple: #8e7dff;
+      --shadow: 8px 8px 0 #1d1d1f;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255, 209, 102, .45), transparent 22%),
+        radial-gradient(circle at 90% 10%, rgba(17, 138, 178, .22), transparent 24%),
+        radial-gradient(circle at 80% 85%, rgba(239, 71, 111, .22), transparent 24%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    header, main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    header {
+      padding-top: 56px;
+      padding-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      width: fit-content;
+      gap: 8px;
+      align-items: center;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 900;
+      box-shadow: 4px 4px 0 var(--ink);
+      transform: rotate(-2deg);
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 92px);
+      line-height: .9;
+      margin: 24px 0 18px;
+      letter-spacing: -4px;
+    }
+
+    .hero p {
+      font-size: clamp(18px, 2vw, 22px);
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 680px;
+    }
+
+    .hero-card, .panel, .skill-card, .quiz-card {
+      background: var(--card);
+      border: 3px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 28px;
+      transform: rotate(2deg);
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "✦";
+      position: absolute;
+      font-size: 64px;
+      top: -38px;
+      right: 22px;
+      color: var(--pink);
+      text-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .hero-card h2 { margin: 0 0 12px; font-size: 30px; }
+    .hero-card ul { padding-left: 20px; line-height: 1.8; margin: 0; color: var(--muted); }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    button, .link-button, select, input {
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    button, .link-button {
+      background: var(--pink);
+      color: var(--ink);
+      padding: 13px 18px;
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: .15s ease;
+    }
+
+    button:hover, .link-button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .secondary { background: var(--green); }
+    .blue { background: var(--blue); color: white; }
+    .yellow { background: var(--yellow); }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 48px 0 20px;
+    }
+
+    .section-title span { font-size: 34px; }
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -1px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 22px;
+      min-height: 210px;
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: .2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card:hover {
+      transform: translate(-4px, -4px) rotate(-1deg);
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+
+    .skill-card .icon { font-size: 42px; margin-bottom: 12px; display: block; }
+    .skill-card h3 { font-size: 22px; margin: 0 0 10px; }
+    .skill-card p { color: var(--muted); line-height: 1.5; margin: 0 0 16px; }
+
+    .meter {
+      height: 12px;
+      background: #eee;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter div { height: 100%; width: var(--level); background: var(--accent); }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .playground {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .panel { padding: 26px; }
+    .panel h3 { font-size: 28px; margin-top: 0; }
+
+    .quote {
+      font-size: clamp(28px, 4vw, 52px);
+      line-height: 1;
+      letter-spacing: -2px;
+      margin: 0;
+    }
+
+    .quote mark {
+      background: var(--green);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 0 8px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 18px;
+      border: 2px dashed var(--ink);
+      border-radius: 20px;
+      background: #fff9d6;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .quiz-wrap {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 20px;
+    }
+
+    .quiz-card { padding: 26px; }
+    .progress {
+      height: 18px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: white;
+      overflow: hidden;
+      margin: 16px 0 22px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--yellow));
+      transition: .25s ease;
+    }
+
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border-radius: 18px;
+      background: white;
+      margin: 10px 0;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .option:hover { background: #fff1b8; }
+
+    .score-card {
+      background: #f0fff8;
+      border: 2px dashed var(--ink);
+      border-radius: 20px;
+      padding: 18px;
+      margin-top: 18px;
+      line-height: 1.55;
+    }
+
+    .db-tools {
+      display: grid;
+      grid-template-columns: 1.4fr .8fr .8fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px 16px;
+      background: white;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .skill-db-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .db-card {
+      background: white;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .db-card h4 {
+      margin: 4px 0 8px;
+      font-size: 18px;
+    }
+
+    .db-card p {
+      color: var(--muted);
+      margin: 0 0 12px;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 8px;
+      margin: 3px 4px 3px 0;
+      font-size: 12px;
+      font-weight: 900;
+      background: #f7f7f7;
+    }
+
+    .selected-shelf {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .selected-shelf .pill {
+      background: var(--yellow);
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 48px 20px 60px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      header, .playground, .quiz-wrap { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .skill-db-grid { grid-template-columns: repeat(2, 1fr); }
+      .db-tools { grid-template-columns: 1fr; }
+      .hero-card { transform: none; }
+    }
+
+    @media (max-width: 560px) {
+      h1 { letter-spacing: -2px; }
+      .grid, .skill-db-grid { grid-template-columns: 1fr; }
+      .panel, .hero-card, .quiz-card { box-shadow: 5px 5px 0 var(--ink); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <section class="hero">
+      <div class="badge">🎪 Multi-skilled human in progress</div>
+      <h1>Jack of all trades,<br>builder of many dots.</h1>
+      <p>
+        I’m Jerry — a designer, writer, visual thinker, UI/UX explorer, video maker,
+        and curious problem solver. This page helps me search my abilities, play a morale-boosting quiz,
+        and discover the pattern behind my “too many interests.”
+      </p>
+      <div class="buttons">
+        <a class="link-button" href="#quiz">Play the quiz</a>
+        <a class="link-button secondary" href="#database">Search skills</a>
+      </div>
+    </section>
+
+    <aside class="hero-card">
+      <h2>My current identity mix</h2>
+      <ul>
+        <li>Visual storytelling + design taste</li>
+        <li>UI/UX thinking + empathy</li>
+        <li>Writing + communication</li>
+        <li>Motion, video, and creative direction</li>
+        <li>Leadership, coordination, and execution</li>
+      </ul>
+    </aside>
+  </header>
+
+  <main>
+    <section id="quiz">
+      <div class="section-title">
+        <span>🎮</span>
+        <h2>Morale Boost Quiz</h2>
+      </div>
+
+      <div class="quiz-wrap">
+        <div class="quiz-card">
+          <h3 id="quizTitle">Question 1</h3>
+          <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+          <p id="questionText"></p>
+          <div id="options"></div>
+          <div class="buttons">
+            <button class="yellow" onclick="restartQuiz()">Restart</button>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <h3>Your Capability Meter</h3>
+          <p>
+            This quiz does not judge you. It reflects back your hidden strengths:
+            taste, empathy, execution, curiosity, leadership, and creative courage.
+          </p>
+          <div id="quizResult" class="score-card">
+            Answer the questions and unlock your capability profile.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="database">
+      <div class="section-title">
+        <span>🗄️</span>
+        <h2>Skill Database</h2>
+      </div>
+
+      <div class="panel">
+        <div class="db-tools">
+          <input id="searchInput" placeholder="Search skills, e.g. UI, music, writing, Japanese..." oninput="renderSkills()" />
+          <select id="categoryFilter" onchange="renderSkills()"></select>
+          <select id="difficultyFilter" onchange="renderSkills()">
+            <option value="">All levels</option>
+            <option>Beginner to Advanced</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </div>
+
+        <div class="buttons">
+          <button class="secondary" onclick="selectVisibleSkills()">Add visible skills</button>
+          <button class="yellow" onclick="clearSelectedSkills()">Clear selected</button>
+          <button class="blue" onclick="generateSkillStatement()">Generate my statement</button>
+        </div>
+
+        <div id="selectedShelf" class="selected-shelf"></div>
+        <div id="statement" class="result">Select skills to build your personal capability statement.</div>
+        <br>
+        <div id="skillDbGrid" class="skill-db-grid"></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-title">
+        <span>🧩</span>
+        <h2>Current Skill Map</h2>
+      </div>
+
+      <div class="grid">
+        <article class="skill-card" style="--accent: var(--yellow); --level: 86%">
+          <span class="icon">🎨</span><span class="tag">Strong</span>
+          <h3>Graphic Design</h3><p>Layouts, banners, social creatives, visual hierarchy, brand aesthetics.</p>
+          <div class="meter"><div></div></div>
+        </article>
+        <article class="skill-card" style="--accent: var(--green); --level: 74%">
+          <span class="icon">📱</span><span class="tag">Growing</span>
+          <h3>UI/UX Design</h3><p>Wireframes, usability thinking, user empathy, product interface direction.</p>
+          <div class="meter"><div></div></div>
+        </article>
+        <article class="skill-card" style="--accent: var(--pink); --level: 82%">
+          <span class="icon">✍️</span><span class="tag">Natural</span>
+          <h3>Writing</h3><p>Copywriting, storytelling, brand messages, emotional hooks, content clarity.</p>
+          <div class="meter"><div></div></div>
+        </article>
+        <article class="skill-card" style="--accent: var(--blue); --level: 70%">
+          <span class="icon">🎬</span><span class="tag">Creative</span>
+          <h3>Video & Motion</h3><p>Editing, motion graphics, parallax animation, audio-video presentation.</p>
+          <div class="meter"><div></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="identity">
+      <div class="section-title">
+        <span>🔍</span>
+        <h2>The Pattern Behind the Chaos</h2>
+      </div>
+
+      <div class="playground">
+        <div class="panel">
+          <h3>My journey so far</h3>
+          <p class="quote">
+            I’m not confused.<br>
+            I’m a <mark>creative generalist</mark><br>
+            becoming a <mark>product-minded designer.</mark>
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3>Strength Revealer</h3>
+          <p>Use this when self-doubt hits. It reminds you that your mixed background is not a weakness — it is your advantage.</p>
+          <div class="buttons">
+            <button onclick="showIdentity()">What am I good at?</button>
+            <button onclick="shuffleStrength()">Random strength</button>
+          </div>
+          <div id="identityResult" class="result">Click a button to reveal your pattern.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built for self-discovery. Edit the skill database inside the JavaScript array whenever you want.
+  </footer>
+
+  <script>
+    const SKILLS = [
+      {
+        "id": 1,
+        "skill_name": "Singing",
+        "category": "Music",
+        "subcategory": "Vocal",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🎤",
+        "description": "Vocal performance across pop, rock, choir, Carnatic, Hindustani, and more."
+      },
+      {
+        "id": 2,
+        "skill_name": "Carnatic Singing",
+        "category": "Music",
+        "subcategory": "Vocal",
+        "difficulty": "Intermediate",
+        "icon": "🎤",
+        "description": "Traditional South Indian classical singing."
+      },
+      {
+        "id": 3,
+        "skill_name": "Hindustani Singing",
+        "category": "Music",
+        "subcategory": "Vocal",
+        "difficulty": "Intermediate",
+        "icon": "🎤",
+        "description": "North Indian classical vocal music."
+      },
+      {
+        "id": 4,
+        "skill_name": "Piano / Keyboard",
+        "category": "Music",
+        "subcategory": "Instrument",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🎹",
+        "description": "Playing melodies, chords, and arrangements using piano or keyboard."
+      },
+      {
+        "id": 5,
+        "skill_name": "Guitar",
+        "category": "Music",
+        "subcategory": "Instrument",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🎸",
+        "description": "Acoustic, electric, bass, or classical guitar performance."
+      },
+      {
+        "id": 6,
+        "skill_name": "Flute",
+        "category": "Music",
+        "subcategory": "Instrument",
+        "difficulty": "Intermediate",
+        "icon": "🪈",
+        "description": "Melodic wind instrument performance."
+      },
+      {
+        "id": 7,
+        "skill_name": "Violin",
+        "category": "Music",
+        "subcategory": "Instrument",
+        "difficulty": "Intermediate",
+        "icon": "🎻",
+        "description": "String instrument performance and melody creation."
+      },
+      {
+        "id": 8,
+        "skill_name": "Drums / Percussion",
+        "category": "Music",
+        "subcategory": "Rhythm",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🥁",
+        "description": "Rhythm, beats, live percussion, and groove building."
+      },
+      {
+        "id": 9,
+        "skill_name": "Music Production",
+        "category": "Music",
+        "subcategory": "Production",
+        "difficulty": "Intermediate",
+        "icon": "🎛️",
+        "description": "DAW-based production, mixing, mastering, and arrangement."
+      },
+      {
+        "id": 10,
+        "skill_name": "Beatmaking / Sound Design",
+        "category": "Music",
+        "subcategory": "Production",
+        "difficulty": "Intermediate",
+        "icon": "🎧",
+        "description": "Creating beats, loops, textures, and custom sounds."
+      },
+      {
+        "id": 11,
+        "skill_name": "DJing",
+        "category": "Music",
+        "subcategory": "Performance",
+        "difficulty": "Intermediate",
+        "icon": "🎚️",
+        "description": "Mixing tracks and creating live music experiences."
+      },
+      {
+        "id": 12,
+        "skill_name": "Music Composition",
+        "category": "Music",
+        "subcategory": "Writing",
+        "difficulty": "Intermediate",
+        "icon": "🎼",
+        "description": "Composing melodies, harmonies, and musical structures."
+      },
+      {
+        "id": 13,
+        "skill_name": "Lyric Writing",
+        "category": "Music",
+        "subcategory": "Writing",
+        "difficulty": "Beginner to Advanced",
+        "icon": "📝",
+        "description": "Writing song lyrics with rhythm, emotion, and meaning."
+      },
+      {
+        "id": 14,
+        "skill_name": "UI/UX Design",
+        "category": "Design",
+        "subcategory": "Digital Product",
+        "difficulty": "Intermediate",
+        "icon": "📱",
+        "description": "Designing usable interfaces and experiences."
+      },
+      {
+        "id": 15,
+        "skill_name": "Graphic Design",
+        "category": "Design",
+        "subcategory": "Visual Communication",
+        "difficulty": "Intermediate",
+        "icon": "🎨",
+        "description": "Creating posters, banners, social creatives, and layouts."
+      },
+      {
+        "id": 16,
+        "skill_name": "Illustration",
+        "category": "Design",
+        "subcategory": "Visual Arts",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🖌️",
+        "description": "Digital or traditional visual drawing and storytelling."
+      },
+      {
+        "id": 17,
+        "skill_name": "Animation",
+        "category": "Design",
+        "subcategory": "Motion",
+        "difficulty": "Intermediate",
+        "icon": "🌀",
+        "description": "2D or 3D movement-based storytelling."
+      },
+      {
+        "id": 18,
+        "skill_name": "Motion Graphics",
+        "category": "Design",
+        "subcategory": "Motion",
+        "difficulty": "Intermediate",
+        "icon": "🎞️",
+        "description": "Animated design for videos, ads, and explainers."
+      },
+      {
+        "id": 19,
+        "skill_name": "Photography",
+        "category": "Design",
+        "subcategory": "Visual Media",
+        "difficulty": "Beginner to Advanced",
+        "icon": "📷",
+        "description": "Capturing stories, people, products, and moments."
+      },
+      {
+        "id": 20,
+        "skill_name": "Videography",
+        "category": "Design",
+        "subcategory": "Visual Media",
+        "difficulty": "Intermediate",
+        "icon": "🎥",
+        "description": "Planning and capturing video content."
+      },
+      {
+        "id": 21,
+        "skill_name": "Video Editing",
+        "category": "Design",
+        "subcategory": "Post Production",
+        "difficulty": "Intermediate",
+        "icon": "✂️",
+        "description": "Cutting, pacing, sequencing, and polishing video stories."
+      },
+      {
+        "id": 22,
+        "skill_name": "3D Modeling",
+        "category": "Design",
+        "subcategory": "3D",
+        "difficulty": "Intermediate",
+        "icon": "🧊",
+        "description": "Creating 3D objects using tools like Blender or Maya."
+      },
+      {
+        "id": 23,
+        "skill_name": "Character Design",
+        "category": "Design",
+        "subcategory": "Illustration",
+        "difficulty": "Intermediate",
+        "icon": "🧙",
+        "description": "Designing memorable characters and visual personalities."
+      },
+      {
+        "id": 24,
+        "skill_name": "Logo Design",
+        "category": "Design",
+        "subcategory": "Branding",
+        "difficulty": "Intermediate",
+        "icon": "🔰",
+        "description": "Creating simple, memorable, versatile brand marks."
+      },
+      {
+        "id": 25,
+        "skill_name": "Brand Identity Design",
+        "category": "Design",
+        "subcategory": "Branding",
+        "difficulty": "Intermediate",
+        "icon": "🏷️",
+        "description": "Creating brand systems, colors, typography, and visual language."
+      },
+      {
+        "id": 26,
+        "skill_name": "Interior Design",
+        "category": "Design",
+        "subcategory": "Spatial",
+        "difficulty": "Intermediate",
+        "icon": "🛋️",
+        "description": "Planning functional and aesthetic interior spaces."
+      },
+      {
+        "id": 27,
+        "skill_name": "Fashion Design",
+        "category": "Design",
+        "subcategory": "Style",
+        "difficulty": "Intermediate",
+        "icon": "👗",
+        "description": "Designing clothing, silhouettes, and styling systems."
+      },
+      {
+        "id": 28,
+        "skill_name": "Product Design",
+        "category": "Design",
+        "subcategory": "Digital Product",
+        "difficulty": "Intermediate",
+        "icon": "🚀",
+        "description": "Solving user and business problems through design."
+      },
+      {
+        "id": 29,
+        "skill_name": "UI Animation",
+        "category": "Design",
+        "subcategory": "Motion",
+        "difficulty": "Intermediate",
+        "icon": "✨",
+        "description": "Micro-interactions and motion for digital interfaces."
+      },
+      {
+        "id": 30,
+        "skill_name": "Acting",
+        "category": "Performing Arts",
+        "subcategory": "Performance",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🎭",
+        "description": "Theater, film, voice acting, and expressive performance."
+      },
+      {
+        "id": 31,
+        "skill_name": "Dancing",
+        "category": "Performing Arts",
+        "subcategory": "Movement",
+        "difficulty": "Beginner to Advanced",
+        "icon": "💃",
+        "description": "Bharatanatyam, hip hop, salsa, contemporary, ballet, Kathak, and more."
+      },
+      {
+        "id": 32,
+        "skill_name": "Stand-up Comedy",
+        "category": "Performing Arts",
+        "subcategory": "Comedy",
+        "difficulty": "Intermediate",
+        "icon": "🎙️",
+        "description": "Writing and performing humorous observations."
+      },
+      {
+        "id": 33,
+        "skill_name": "Magic / Illusion",
+        "category": "Performing Arts",
+        "subcategory": "Entertainment",
+        "difficulty": "Intermediate",
+        "icon": "🪄",
+        "description": "Creating wonder through tricks and performance."
+      },
+      {
+        "id": 34,
+        "skill_name": "Public Speaking",
+        "category": "Performing Arts",
+        "subcategory": "Communication",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🗣️",
+        "description": "Speaking clearly and confidently to an audience."
+      },
+      {
+        "id": 35,
+        "skill_name": "Storytelling",
+        "category": "Performing Arts",
+        "subcategory": "Narrative",
+        "difficulty": "Beginner to Advanced",
+        "icon": "📖",
+        "description": "Engaging people through structured stories."
+      },
+      {
+        "id": 36,
+        "skill_name": "Improvisation",
+        "category": "Performing Arts",
+        "subcategory": "Performance",
+        "difficulty": "Intermediate",
+        "icon": "⚡",
+        "description": "Thinking and performing spontaneously."
+      },
+      {
+        "id": 37,
+        "skill_name": "Web Development",
+        "category": "Development",
+        "subcategory": "Frontend",
+        "difficulty": "Intermediate",
+        "icon": "🌐",
+        "description": "HTML, CSS, JavaScript, React, Next.js, and web interfaces."
+      },
+      {
+        "id": 38,
+        "skill_name": "Backend Development",
+        "category": "Development",
+        "subcategory": "Server",
+        "difficulty": "Intermediate",
+        "icon": "🧠",
+        "description": "Node.js, Python, Java, Go, APIs, and server-side logic."
+      },
+      {
+        "id": 39,
+        "skill_name": "Mobile App Development",
+        "category": "Development",
+        "subcategory": "Mobile",
+        "difficulty": "Intermediate",
+        "icon": "📲",
+        "description": "Flutter, React Native, Swift, Kotlin, and app creation."
+      },
+      {
+        "id": 40,
+        "skill_name": "Data Science / Machine Learning",
+        "category": "Development",
+        "subcategory": "Data",
+        "difficulty": "Advanced",
+        "icon": "📊",
+        "description": "Analyzing data and building predictive models."
+      },
+      {
+        "id": 41,
+        "skill_name": "AI Engineering / Prompt Engineering",
+        "category": "Development",
+        "subcategory": "AI",
+        "difficulty": "Intermediate",
+        "icon": "🤖",
+        "description": "Building with AI tools, prompts, workflows, and automation."
+      },
+      {
+        "id": 42,
+        "skill_name": "Game Development",
+        "category": "Development",
+        "subcategory": "Games",
+        "difficulty": "Intermediate",
+        "icon": "🎮",
+        "description": "Unity, Unreal Engine, mechanics, and interactive worlds."
+      },
+      {
+        "id": 43,
+        "skill_name": "Cybersecurity",
+        "category": "Development",
+        "subcategory": "Security",
+        "difficulty": "Advanced",
+        "icon": "🛡️",
+        "description": "Protecting systems, networks, and data."
+      },
+      {
+        "id": 44,
+        "skill_name": "Cloud Computing",
+        "category": "Development",
+        "subcategory": "Cloud",
+        "difficulty": "Advanced",
+        "icon": "☁️",
+        "description": "AWS, Azure, GCP, and scalable infrastructure."
+      },
+      {
+        "id": 45,
+        "skill_name": "DevOps / SRE",
+        "category": "Development",
+        "subcategory": "Operations",
+        "difficulty": "Advanced",
+        "icon": "⚙️",
+        "description": "Deployment, reliability, automation, and system monitoring."
+      },
+      {
+        "id": 46,
+        "skill_name": "Database Management",
+        "category": "Development",
+        "subcategory": "Database",
+        "difficulty": "Intermediate",
+        "icon": "🗄️",
+        "description": "SQL, NoSQL, data storage, and querying."
+      },
+      {
+        "id": 47,
+        "skill_name": "Blockchain Development",
+        "category": "Development",
+        "subcategory": "Web3",
+        "difficulty": "Advanced",
+        "icon": "⛓️",
+        "description": "Smart contracts, distributed apps, and blockchain systems."
+      },
+      {
+        "id": 48,
+        "skill_name": "Creative Writing",
+        "category": "Writing",
+        "subcategory": "Creative",
+        "difficulty": "Beginner to Advanced",
+        "icon": "✍️",
+        "description": "Fiction, poetry, screenwriting, and expressive writing."
+      },
+      {
+        "id": 49,
+        "skill_name": "Copywriting",
+        "category": "Writing",
+        "subcategory": "Marketing",
+        "difficulty": "Intermediate",
+        "icon": "🧲",
+        "description": "Writing persuasive lines, campaigns, ads, and brand copy."
+      },
+      {
+        "id": 50,
+        "skill_name": "Content Writing",
+        "category": "Writing",
+        "subcategory": "Content",
+        "difficulty": "Intermediate",
+        "icon": "📰",
+        "description": "Articles, blogs, website content, and educational writing."
+      },
+      {
+        "id": 51,
+        "skill_name": "Technical Writing",
+        "category": "Writing",
+        "subcategory": "Documentation",
+        "difficulty": "Intermediate",
+        "icon": "📘",
+        "description": "Explaining complex topics clearly and systematically."
+      },
+      {
+        "id": 52,
+        "skill_name": "Blogging",
+        "category": "Writing",
+        "subcategory": "Publishing",
+        "difficulty": "Beginner to Advanced",
+        "icon": "💻",
+        "description": "Writing online posts and thought pieces."
+      },
+      {
+        "id": 53,
+        "skill_name": "Script Writing",
+        "category": "Writing",
+        "subcategory": "Screen",
+        "difficulty": "Intermediate",
+        "icon": "🎬",
+        "description": "Writing scripts for videos, reels, films, or presentations."
+      },
+      {
+        "id": 54,
+        "skill_name": "Translation",
+        "category": "Writing",
+        "subcategory": "Language",
+        "difficulty": "Intermediate",
+        "icon": "🌍",
+        "description": "Translating meaning between languages."
+      },
+      {
+        "id": 55,
+        "skill_name": "Proofreading / Editing",
+        "category": "Writing",
+        "subcategory": "Editing",
+        "difficulty": "Intermediate",
+        "icon": "✅",
+        "description": "Improving clarity, grammar, flow, and structure."
+      },
+      {
+        "id": 56,
+        "skill_name": "English",
+        "category": "Languages",
+        "subcategory": "Communication",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🇬🇧",
+        "description": "Reading, writing, speaking, and professional communication."
+      },
+      {
+        "id": 57,
+        "skill_name": "Tamil",
+        "category": "Languages",
+        "subcategory": "Communication",
+        "difficulty": "Beginner to Advanced",
+        "icon": "தமிழ்",
+        "description": "Tamil language communication and cultural expression."
+      },
+      {
+        "id": 58,
+        "skill_name": "Hindi",
+        "category": "Languages",
+        "subcategory": "Communication",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🇮🇳",
+        "description": "Hindi speaking, reading, and writing."
+      },
+      {
+        "id": 59,
+        "skill_name": "Spanish",
+        "category": "Languages",
+        "subcategory": "Communication",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🇪🇸",
+        "description": "Spanish language learning and communication."
+      },
+      {
+        "id": 60,
+        "skill_name": "French",
+        "category": "Languages",
+        "subcategory": "Communication",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🇫🇷",
+        "description": "French language learning and communication."
+      },
+      {
+        "id": 61,
+        "skill_name": "German",
+        "category": "Languages",
+        "subcategory": "Communication",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🇩🇪",
+        "description": "German language learning and communication."
+      },
+      {
+        "id": 62,
+        "skill_name": "Japanese",
+        "category": "Languages",
+        "subcategory": "Communication",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🇯🇵",
+        "description": "Japanese language learning and communication."
+      },
+      {
+        "id": 63,
+        "skill_name": "Korean",
+        "category": "Languages",
+        "subcategory": "Communication",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🇰🇷",
+        "description": "Korean language learning and communication."
+      },
+      {
+        "id": 64,
+        "skill_name": "Sign Language",
+        "category": "Languages",
+        "subcategory": "Accessibility",
+        "difficulty": "Intermediate",
+        "icon": "🤟",
+        "description": "Visual language for accessible communication."
+      },
+      {
+        "id": 65,
+        "skill_name": "Public Speaking / Toastmasters",
+        "category": "Languages",
+        "subcategory": "Communication",
+        "difficulty": "Intermediate",
+        "icon": "🎤",
+        "description": "Structured speaking, confidence, and presentation."
+      },
+      {
+        "id": 66,
+        "skill_name": "Cricket",
+        "category": "Sports & Fitness",
+        "subcategory": "Team Sport",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🏏",
+        "description": "Batting, bowling, fielding, and match awareness."
+      },
+      {
+        "id": 67,
+        "skill_name": "Football / Soccer",
+        "category": "Sports & Fitness",
+        "subcategory": "Team Sport",
+        "difficulty": "Beginner to Advanced",
+        "icon": "⚽",
+        "description": "Team play, footwork, passing, and stamina."
+      },
+      {
+        "id": 68,
+        "skill_name": "Basketball",
+        "category": "Sports & Fitness",
+        "subcategory": "Team Sport",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🏀",
+        "description": "Shooting, dribbling, defense, and court movement."
+      },
+      {
+        "id": 69,
+        "skill_name": "Badminton",
+        "category": "Sports & Fitness",
+        "subcategory": "Racket Sport",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🏸",
+        "description": "Footwork, reflexes, smashes, and control."
+      },
+      {
+        "id": 70,
+        "skill_name": "Swimming",
+        "category": "Sports & Fitness",
+        "subcategory": "Fitness",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🏊",
+        "description": "Water confidence, strokes, and endurance."
+      },
+      {
+        "id": 71,
+        "skill_name": "Yoga",
+        "category": "Sports & Fitness",
+        "subcategory": "Wellness",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🧘",
+        "description": "Flexibility, balance, breath, and body awareness."
+      },
+      {
+        "id": 72,
+        "skill_name": "Martial Arts",
+        "category": "Sports & Fitness",
+        "subcategory": "Combat",
+        "difficulty": "Intermediate",
+        "icon": "🥋",
+        "description": "Karate, Kung Fu, Taekwondo, Jiu-Jitsu, and discipline."
+      },
+      {
+        "id": 73,
+        "skill_name": "Gym Training / Fitness",
+        "category": "Sports & Fitness",
+        "subcategory": "Fitness",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🏋️",
+        "description": "Strength, conditioning, and body transformation."
+      },
+      {
+        "id": 74,
+        "skill_name": "Running / Marathon",
+        "category": "Sports & Fitness",
+        "subcategory": "Endurance",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🏃",
+        "description": "Stamina, pace, endurance, and consistency."
+      },
+      {
+        "id": 75,
+        "skill_name": "Chess",
+        "category": "Sports & Fitness",
+        "subcategory": "Mind Sport",
+        "difficulty": "Beginner to Advanced",
+        "icon": "♟️",
+        "description": "Strategy, planning, patience, and pattern recognition."
+      },
+      {
+        "id": 76,
+        "skill_name": "Table Tennis",
+        "category": "Sports & Fitness",
+        "subcategory": "Racket Sport",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🏓",
+        "description": "Speed, reflexes, spin, and control."
+      },
+      {
+        "id": 77,
+        "skill_name": "Cooking",
+        "category": "Culinary",
+        "subcategory": "Food",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🍳",
+        "description": "Indian, Chinese, Italian, and everyday cooking."
+      },
+      {
+        "id": 78,
+        "skill_name": "Baking",
+        "category": "Culinary",
+        "subcategory": "Food",
+        "difficulty": "Intermediate",
+        "icon": "🍰",
+        "description": "Cakes, breads, cookies, and baked dishes."
+      },
+      {
+        "id": 79,
+        "skill_name": "Pastry Making",
+        "category": "Culinary",
+        "subcategory": "Food",
+        "difficulty": "Intermediate",
+        "icon": "🥐",
+        "description": "Desserts, pastry techniques, and presentation."
+      },
+      {
+        "id": 80,
+        "skill_name": "Mixology",
+        "category": "Culinary",
+        "subcategory": "Beverage",
+        "difficulty": "Intermediate",
+        "icon": "🍹",
+        "description": "Cocktail/mocktail creation and drink styling."
+      },
+      {
+        "id": 81,
+        "skill_name": "Food Styling",
+        "category": "Culinary",
+        "subcategory": "Presentation",
+        "difficulty": "Intermediate",
+        "icon": "🍽️",
+        "description": "Making food visually appealing for photos and menus."
+      },
+      {
+        "id": 82,
+        "skill_name": "Healthy Meal Prep",
+        "category": "Culinary",
+        "subcategory": "Wellness",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🥗",
+        "description": "Planning balanced and practical meals."
+      },
+      {
+        "id": 83,
+        "skill_name": "Painting",
+        "category": "Arts & Crafts",
+        "subcategory": "Visual Art",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🎨",
+        "description": "Watercolor, oil, acrylic, and expressive painting."
+      },
+      {
+        "id": 84,
+        "skill_name": "Sketching",
+        "category": "Arts & Crafts",
+        "subcategory": "Drawing",
+        "difficulty": "Beginner to Advanced",
+        "icon": "✏️",
+        "description": "Drawing forms, ideas, characters, and observations."
+      },
+      {
+        "id": 85,
+        "skill_name": "Calligraphy",
+        "category": "Arts & Crafts",
+        "subcategory": "Lettering",
+        "difficulty": "Intermediate",
+        "icon": "🖋️",
+        "description": "Beautiful hand-lettering and typography craft."
+      },
+      {
+        "id": 86,
+        "skill_name": "Pottery",
+        "category": "Arts & Crafts",
+        "subcategory": "Clay",
+        "difficulty": "Intermediate",
+        "icon": "🏺",
+        "description": "Creating handmade ceramic objects."
+      },
+      {
+        "id": 87,
+        "skill_name": "Woodworking",
+        "category": "Arts & Crafts",
+        "subcategory": "Hands-on",
+        "difficulty": "Intermediate",
+        "icon": "🪵",
+        "description": "Making useful or decorative wooden objects."
+      },
+      {
+        "id": 88,
+        "skill_name": "Knitting / Crochet",
+        "category": "Arts & Crafts",
+        "subcategory": "Textile",
+        "difficulty": "Intermediate",
+        "icon": "🧶",
+        "description": "Creating fabric crafts with yarn."
+      },
+      {
+        "id": 89,
+        "skill_name": "Sewing / Tailoring",
+        "category": "Arts & Crafts",
+        "subcategory": "Textile",
+        "difficulty": "Intermediate",
+        "icon": "🪡",
+        "description": "Stitching, alteration, and garment construction."
+      },
+      {
+        "id": 90,
+        "skill_name": "Jewelry Making",
+        "category": "Arts & Crafts",
+        "subcategory": "Accessory",
+        "difficulty": "Intermediate",
+        "icon": "💍",
+        "description": "Creating handmade accessories and ornaments."
+      },
+      {
+        "id": 91,
+        "skill_name": "Origami",
+        "category": "Arts & Crafts",
+        "subcategory": "Paper Craft",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🦢",
+        "description": "Paper folding and geometric craft."
+      },
+      {
+        "id": 92,
+        "skill_name": "Digital Marketing",
+        "category": "Business",
+        "subcategory": "Marketing",
+        "difficulty": "Intermediate",
+        "icon": "📣",
+        "description": "Campaigns, funnels, online growth, and brand visibility."
+      },
+      {
+        "id": 93,
+        "skill_name": "SEO / SEM",
+        "category": "Business",
+        "subcategory": "Marketing",
+        "difficulty": "Intermediate",
+        "icon": "🔎",
+        "description": "Search visibility, paid search, keywords, and optimization."
+      },
+      {
+        "id": 94,
+        "skill_name": "Social Media Management",
+        "category": "Business",
+        "subcategory": "Marketing",
+        "difficulty": "Intermediate",
+        "icon": "📲",
+        "description": "Planning, posting, engagement, and account growth."
+      },
+      {
+        "id": 95,
+        "skill_name": "Sales",
+        "category": "Business",
+        "subcategory": "Growth",
+        "difficulty": "Intermediate",
+        "icon": "💼",
+        "description": "Understanding customers, pitching, and closing deals."
+      },
+      {
+        "id": 96,
+        "skill_name": "Negotiation",
+        "category": "Business",
+        "subcategory": "Communication",
+        "difficulty": "Intermediate",
+        "icon": "🤝",
+        "description": "Creating better outcomes through discussion."
+      },
+      {
+        "id": 97,
+        "skill_name": "Project Management",
+        "category": "Business",
+        "subcategory": "Operations",
+        "difficulty": "Intermediate",
+        "icon": "📌",
+        "description": "Planning, tracking, coordination, and delivery."
+      },
+      {
+        "id": 98,
+        "skill_name": "Leadership",
+        "category": "Business",
+        "subcategory": "People",
+        "difficulty": "Intermediate",
+        "icon": "🧭",
+        "description": "Guiding teams, decisions, and execution."
+      },
+      {
+        "id": 99,
+        "skill_name": "Financial Literacy / Accounting",
+        "category": "Business",
+        "subcategory": "Finance",
+        "difficulty": "Intermediate",
+        "icon": "💰",
+        "description": "Budgeting, accounts, money awareness, and planning."
+      },
+      {
+        "id": 100,
+        "skill_name": "Entrepreneurship",
+        "category": "Business",
+        "subcategory": "Business Building",
+        "difficulty": "Intermediate",
+        "icon": "🚀",
+        "description": "Building, validating, and growing ideas."
+      },
+      {
+        "id": 101,
+        "skill_name": "Data Analysis",
+        "category": "Business",
+        "subcategory": "Analytics",
+        "difficulty": "Intermediate",
+        "icon": "📈",
+        "description": "Excel, Tableau, Power BI, insights, and dashboards."
+      },
+      {
+        "id": 102,
+        "skill_name": "Emotional Intelligence",
+        "category": "Soft Skills",
+        "subcategory": "Self Awareness",
+        "difficulty": "Intermediate",
+        "icon": "💛",
+        "description": "Understanding emotions, people, and situations."
+      },
+      {
+        "id": 103,
+        "skill_name": "Time Management",
+        "category": "Soft Skills",
+        "subcategory": "Productivity",
+        "difficulty": "Intermediate",
+        "icon": "⏰",
+        "description": "Prioritizing tasks and using time better."
+      },
+      {
+        "id": 104,
+        "skill_name": "Critical Thinking",
+        "category": "Soft Skills",
+        "subcategory": "Thinking",
+        "difficulty": "Intermediate",
+        "icon": "🧩",
+        "description": "Questioning, analyzing, and evaluating ideas."
+      },
+      {
+        "id": 105,
+        "skill_name": "Problem Solving",
+        "category": "Soft Skills",
+        "subcategory": "Thinking",
+        "difficulty": "Intermediate",
+        "icon": "🛠️",
+        "description": "Breaking down problems and finding practical solutions."
+      },
+      {
+        "id": 106,
+        "skill_name": "Adaptability",
+        "category": "Soft Skills",
+        "subcategory": "Growth",
+        "difficulty": "Intermediate",
+        "icon": "🌱",
+        "description": "Learning and adjusting to new situations."
+      },
+      {
+        "id": 107,
+        "skill_name": "Teamwork",
+        "category": "Soft Skills",
+        "subcategory": "People",
+        "difficulty": "Intermediate",
+        "icon": "🤝",
+        "description": "Collaborating and contributing with others."
+      },
+      {
+        "id": 108,
+        "skill_name": "Conflict Resolution",
+        "category": "Soft Skills",
+        "subcategory": "People",
+        "difficulty": "Intermediate",
+        "icon": "🕊️",
+        "description": "Handling disagreements calmly and constructively."
+      },
+      {
+        "id": 109,
+        "skill_name": "Magic Tricks",
+        "category": "Other",
+        "subcategory": "Entertainment",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🃏",
+        "description": "Simple illusions, card tricks, and entertainment."
+      },
+      {
+        "id": 110,
+        "skill_name": "Drone Flying",
+        "category": "Other",
+        "subcategory": "Tech Hobby",
+        "difficulty": "Intermediate",
+        "icon": "🚁",
+        "description": "Flying drones for fun, photography, or videography."
+      },
+      {
+        "id": 111,
+        "skill_name": "Gardening / Urban Farming",
+        "category": "Other",
+        "subcategory": "Nature",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🌿",
+        "description": "Growing plants, food, and maintaining green spaces."
+      },
+      {
+        "id": 112,
+        "skill_name": "Pet Training",
+        "category": "Other",
+        "subcategory": "Care",
+        "difficulty": "Intermediate",
+        "icon": "🐾",
+        "description": "Teaching pets habits, obedience, and routines."
+      },
+      {
+        "id": 113,
+        "skill_name": "Astrology / Palmistry",
+        "category": "Other",
+        "subcategory": "Esoteric",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🔮",
+        "description": "Symbolic personality and prediction systems."
+      },
+      {
+        "id": 114,
+        "skill_name": "Meditation / Mindfulness",
+        "category": "Other",
+        "subcategory": "Wellness",
+        "difficulty": "Beginner to Advanced",
+        "icon": "🧘",
+        "description": "Attention, calmness, reflection, and inner balance."
+      },
+      {
+        "id": 115,
+        "skill_name": "Speed Reading",
+        "category": "Other",
+        "subcategory": "Learning",
+        "difficulty": "Intermediate",
+        "icon": "📚",
+        "description": "Reading faster while retaining meaning."
+      },
+      {
+        "id": 116,
+        "skill_name": "Memory Techniques",
+        "category": "Other",
+        "subcategory": "Learning",
+        "difficulty": "Intermediate",
+        "icon": "🧠",
+        "description": "Improving recall using structured methods."
+      }
+];
+
+    const quizQuestions = [
+      {
+        q: "When someone gives you a vague idea, what do you usually do?",
+        options: [
+          ["I try to turn it into a visual direction.", "creative"],
+          ["I ask what the user/client actually needs.", "empathy"],
+          ["I break it into steps and execute it.", "execution"],
+          ["I connect it with references and stories.", "story"]
+        ]
+      },
+      {
+        q: "What kind of work gives you energy?",
+        options: [
+          ["Creating banners, layouts, and visual systems.", "creative"],
+          ["Understanding users and improving experiences.", "empathy"],
+          ["Writing, explaining, and presenting ideas.", "story"],
+          ["Organizing tasks, people, and delivery.", "execution"]
+        ]
+      },
+      {
+        q: "Your hidden superpower is probably...",
+        options: [
+          ["Taste — knowing what looks good.", "creative"],
+          ["Sensitivity — understanding how people feel.", "empathy"],
+          ["Clarity — making confusing things simple.", "story"],
+          ["Reliability — getting things done.", "execution"]
+        ]
+      },
+      {
+        q: "When you compare yourself with specialists, what should you remember?",
+        options: [
+          ["I connect multiple worlds.", "story"],
+          ["I can learn and adapt fast.", "execution"],
+          ["I see both beauty and usability.", "creative"],
+          ["I care about people, not just output.", "empathy"]
+        ]
+      },
+      {
+        q: "Choose the title that feels closest to your future self.",
+        options: [
+          ["Product-minded Designer", "empathy"],
+          ["Creative Director in Progress", "creative"],
+          ["Storytelling Strategist", "story"],
+          ["Execution-focused Generalist", "execution"]
+        ]
+      }
+    ];
+
+    let quizIndex = 0;
+    let scores = { creative: 0, empathy: 0, execution: 0, story: 0 };
+    let selectedSkills = [];
+
+    const strengths = [
+      "You are good at translating vague ideas into clear visuals.",
+      "You naturally combine writing, design, and user empathy.",
+      "You are strong at understanding references and recreating a look and feel.",
+      "You can coordinate, communicate, and execute — that is rare for a designer.",
+      "Your edge is not one isolated skill. Your edge is connecting multiple skills."
+    ];
+
+    function renderQuiz() {
+      const title = document.getElementById("quizTitle");
+      const question = document.getElementById("questionText");
+      const options = document.getElementById("options");
+      const progress = document.getElementById("progressBar");
+
+      if (quizIndex >= quizQuestions.length) {
+        showQuizResult();
+        return;
+      }
+
+      const current = quizQuestions[quizIndex];
+      title.innerText = "Question " + (quizIndex + 1);
+      question.innerText = current.q;
+      progress.style.width = ((quizIndex) / quizQuestions.length * 100) + "%";
+      options.innerHTML = current.options.map(([label, type]) =>
+        `<button class="option" onclick="answerQuiz('${type}')">${label}</button>`
+      ).join("");
+    }
+
+    function answerQuiz(type) {
+      scores[type] += 1;
+      quizIndex += 1;
+      renderQuiz();
+    }
+
+    function showQuizResult() {
+      document.getElementById("progressBar").style.width = "100%";
+      document.getElementById("quizTitle").innerText = "Unlocked!";
+      document.getElementById("questionText").innerText = "Your capability profile is ready.";
+      document.getElementById("options").innerHTML = "";
+
+      const sorted = Object.entries(scores).sort((a,b) => b[1] - a[1]);
+      const top = sorted[0][0];
+
+      const profiles = {
+        creative: ["Creative Visual Builder", "You can sense style, improve visuals, and make ideas look attractive. Your design eye is a real asset."],
+        empathy: ["Product-minded Empath", "You naturally think about people, pain points, and experiences. This is the foundation of strong UI/UX and product design."],
+        execution: ["Reliable Multi-skilled Executor", "You can handle moving parts, organize tasks, and push ideas into reality. That makes you more than just a designer."],
+        story: ["Storytelling Strategist", "You know how to frame ideas, write clearly, and create meaning. This makes your design work more memorable."]
+      };
+
+      const [name, message] = profiles[top];
+      document.getElementById("quizResult").innerHTML =
+        `<h3>🏆 ${name}</h3>
+        <p>${message}</p>
+        <p><strong>Morale boost:</strong> You are not behind. You are collecting dots. The next stage is connecting them into one focused identity.</p>
+        <p><strong>Your possible positioning:</strong> Creative generalist with strong design, communication, empathy, and execution skills.</p>`;
+    }
+
+    function restartQuiz() {
+      quizIndex = 0;
+      scores = { creative: 0, empathy: 0, execution: 0, story: 0 };
+      document.getElementById("quizResult").innerText = "Answer the questions and unlock your capability profile.";
+      renderQuiz();
+    }
+
+    function populateFilters() {
+      const categoryFilter = document.getElementById("categoryFilter");
+      const categories = ["", ...new Set(SKILLS.map(skill => skill.category))];
+      categoryFilter.innerHTML = categories.map(cat => `<option value="${cat}">${cat || "All categories"}</option>`).join("");
+    }
+
+    function getFilteredSkills() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const diff = document.getElementById("difficultyFilter").value;
+
+      return SKILLS.filter(skill => {
+        const haystack = Object.values(skill).join(" ").toLowerCase();
+        return (!q || haystack.includes(q)) &&
+               (!cat || skill.category === cat) &&
+               (!diff || skill.difficulty === diff);
+      });
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById("skillDbGrid");
+      const filtered = getFilteredSkills();
+
+      grid.innerHTML = filtered.map(skill => `
+        <article class="db-card">
+          <div style="font-size: 34px;">${skill.icon}</div>
+          <h4>${skill.skill_name}</h4>
+          <p>${skill.description}</p>
+          <span class="pill">${skill.category}</span>
+          <span class="pill">${skill.subcategory}</span>
+          <span class="pill">${skill.difficulty}</span>
+          <div class="buttons" style="margin-top: 12px;">
+            <button onclick="addSkill(${skill.id})">Add</button>
+          </div>
+        </article>
+      `).join("");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="result">No skill found. Try another keyword.</div>`;
+      }
+    }
+
+    function addSkill(id) {
+      const skill = SKILLS.find(s => s.id === id);
+      if (!selectedSkills.some(s => s.id === id)) selectedSkills.push(skill);
+      renderSelectedSkills();
+    }
+
+    function selectVisibleSkills() {
+      getFilteredSkills().slice(0, 12).forEach(skill => {
+        if (!selectedSkills.some(s => s.id === skill.id)) selectedSkills.push(skill);
+      });
+      renderSelectedSkills();
+    }
+
+    function removeSkill(id) {
+      selectedSkills = selectedSkills.filter(skill => skill.id !== id);
+      renderSelectedSkills();
+    }
+
+    function clearSelectedSkills() {
+      selectedSkills = [];
+      renderSelectedSkills();
+      document.getElementById("statement").innerText = "Select skills to build your personal capability statement.";
+    }
+
+    function renderSelectedSkills() {
+      const shelf = document.getElementById("selectedShelf");
+      shelf.innerHTML = selectedSkills.map(skill =>
+        `<span class="pill" onclick="removeSkill(${skill.id})">${skill.icon} ${skill.skill_name} ×</span>`
+      ).join("");
+    }
+
+    function generateSkillStatement() {
+      const statement = document.getElementById("statement");
+      if (!selectedSkills.length) {
+        statement.innerText = "Select at least one skill first.";
+        return;
+      }
+
+      const categories = [...new Set(selectedSkills.map(s => s.category))];
+      const names = selectedSkills.slice(0, 8).map(s => s.skill_name).join(", ");
+      statement.innerHTML =
+        `<strong>Your capability statement:</strong><br><br>
+        I am a multi-skilled creative with strengths across <strong>${categories.join(", ")}</strong>.
+        My current skill mix includes <strong>${names}</strong>${selectedSkills.length > 8 ? " and more" : ""}.
+        I can combine taste, communication, execution, and curiosity to solve problems in a unique way.`;
+    }
+
+    function showIdentity() {
+      document.getElementById("identityResult").innerHTML =
+        "Your strongest direction:<br><br><strong>Creative Generalist → Product-minded Designer</strong><br><br>You are well-versed in visual design, communication, storytelling, UI thinking, and creative execution.";
+    }
+
+    function shuffleStrength() {
+      document.getElementById("identityResult").innerText = strengths[Math.floor(Math.random() * strengths.length)];
+    }
+
+    populateFilters();
+    renderSkills();
+    renderQuiz();
+  </script>
+</body>
+</html>
